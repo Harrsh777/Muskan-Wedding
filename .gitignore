@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.env
+.env.local
+data/rsvps.json
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store

@@ -1,0 +1,2 @@
+Add your music file here as wedding.mp3 (or change music.src in src/config/wedding.ts).
+Use a track you have the rights to play publicly. If no file is present, the music button simply hides itself.
