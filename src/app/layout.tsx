@@ -1,8 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Great_Vibes, Jost, Playfair_Display, Tiro_Devanagari_Sanskrit } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Great_Vibes, Jost, Playfair_Display, Tiro_Devanagari_Sanskrit } from "next/font/google";
 import { wedding } from "@/config/wedding";
 import "./globals.css";
 
+const cinzel = Cinzel({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-cinzel",
+  display: "swap",
+});
 const greatVibes = Great_Vibes({ weight: "400", subsets: ["latin"], variable: "--font-great-vibes", display: "swap" });
 const cormorant = Cormorant_Garamond({
   weight: ["300", "400", "500", "600"],
@@ -54,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${greatVibes.variable} ${cormorant.variable} ${playfair.variable} ${jost.variable} ${tiro.variable}`}
+      className={`${cinzel.variable} ${greatVibes.variable} ${cormorant.variable} ${playfair.variable} ${jost.variable} ${tiro.variable}`}
     >
       <body className="paper-bg">{children}</body>
     </html>

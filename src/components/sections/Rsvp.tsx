@@ -3,13 +3,14 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus } from "lucide-react";
-import { wedding } from "@/config/wedding";
+import { useWedding } from "../WeddingContext";
 import { CornerFlourish, Mandala, OrnateDivider } from "../art/Decor";
 import RevealText from "../ui/RevealText";
 
 type Status = "idle" | "sending" | "accepted" | "declined" | "error";
 
 export default function Rsvp() {
+  const wedding = useWedding();
   const [name, setName] = useState("");
   const [guests, setGuests] = useState(1);
   const [message, setMessage] = useState("");

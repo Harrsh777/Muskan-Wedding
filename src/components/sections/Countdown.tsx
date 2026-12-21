@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { wedding } from "@/config/wedding";
+import { useWedding } from "../WeddingContext";
 import { GardenVista } from "../art/Architecture";
 import { Mandala, OrnateDivider } from "../art/Decor";
 import RevealText from "../ui/RevealText";
@@ -49,6 +49,7 @@ function Unit({ value, label }: { value: number | null; label: string }) {
 }
 
 export default function Countdown() {
+  const wedding = useWedding();
   const root = useRef<HTMLElement>(null);
   const [left, setLeft] = useState<Left | null>(null);
 

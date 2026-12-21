@@ -2,12 +2,13 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { wedding } from "@/config/wedding";
+import { useWedding } from "../WeddingContext";
 import Temple from "../art/Temple";
 import { Diya, GarlandBand, Mandala } from "../art/Decor";
 import RevealText from "../ui/RevealText";
 
 export default function Finale() {
+  const wedding = useWedding();
   const root = useRef<HTMLElement>(null);
 
   useGSAP(

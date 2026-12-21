@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { wedding } from "@/config/wedding";
+import { type WeddingConfig } from "@/config/wedding";
+import { WeddingProvider, useWedding, type WeddingSide } from "./WeddingContext";
 import SvgDefs from "./art/Defs";
 import PetalCanvas from "./ambient/PetalCanvas";
 import MusicToggle from "./ui/MusicToggle";
@@ -16,9 +17,10 @@ import Events from "./sections/Events";
 import Countdown from "./sections/Countdown";
 import Venue from "./sections/Venue";
 import Rsvp from "./sections/Rsvp";
+import Family from "./sections/Family";
 import Finale from "./sections/Finale";
 
-export default function Experience() {
+function ExperienceInner({ wedding }: { wedding: WeddingConfig }) {
   const [entered, setEntered] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [musicReady, setMusicReady] = useState(Boolean(wedding.music.src));
@@ -138,6 +140,7 @@ export default function Experience() {
           <Events />
           <Countdown />
           <Venue />
+          {wedding.family && <Family />}
           {wedding.rsvp.enabled && <Rsvp />}
           <Finale />
         </main>
@@ -145,5 +148,18 @@ export default function Experience() {
       {entered && <SideNav onNavigate={scrollTo} />}
       {entered && musicReady && <MusicToggle playing={playing} onToggle={toggleMusic} />}
     </>
+  );
+}
+
+function ExperienceConsumer() {
+  const wedding = useWedding();
+  return <ExperienceInner wedding={wedding} />;
+}
+
+export default function Experience({ side }: { side?: WeddingSide }) {
+  return (
+    <WeddingProvider side={side}>
+      <ExperienceConsumer />
+    </WeddingProvider>
   );
 }

@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { wedding } from "@/config/wedding";
+import { useWedding } from "../WeddingContext";
 import Temple from "../art/Temple";
 import { Couple, Peacock } from "../art/Figures";
-import { Bell, Diya, FlowerTree, Garland, GarlandBand } from "../art/Decor";
+import { Diya, FlowerTree, Garland, GarlandBand } from "../art/Decor";
 
 /** Absolutely-positioned depth layer. Outer node: scroll + pointer parallax. Inner node: intro animation. */
 function Layer({
@@ -35,6 +35,7 @@ const trees = [
 ];
 
 export default function Hero({ entered, onScrollCue }: { entered: boolean; onScrollCue: () => void }) {
+  const wedding = useWedding();
   const root = useRef<HTMLElement>(null);
   const intro = useRef<gsap.core.Timeline | null>(null);
 
@@ -58,8 +59,7 @@ export default function Hero({ entered, onScrollCue }: { entered: boolean; onScr
         .from(".h-garland", { yPercent: -110, duration: 1.3, stagger: 0.06, ease: "back.out(1.3)" }, 0.6)
         .fromTo(".h-name", { clipPath: "inset(0% 100% 0% 0%)", opacity: 0 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 1.6, stagger: 0.35, ease: "power2.inOut" }, 0.9)
         .from(".h-amp", { scale: 0, rotate: -40, opacity: 0, duration: 0.8, ease: "back.out(2)" }, 1.5)
-        .from(".h-tag", { y: 16, opacity: 0, filter: "blur(6px)", duration: 1 }, 2.1)
-        .from(".h-cue", { opacity: 0, y: -10, duration: 0.8 }, 2.6);
+        .from(".h-cue", { opacity: 0, y: -10, duration: 0.8 }, 2.2);
       intro.current = tl;
 
       /* Scroll depth: far layers lag, near layers rush past */
@@ -236,21 +236,28 @@ export default function Hero({ entered, onScrollCue }: { entered: boolean; onScr
         </div>
       </Layer>
 
-      {/* Names — stacked above the temple on phones, flanking it on wide screens */}
+      {/* Names — clean, sharp display with Cinzel */}
       <div className="h-title hero-title absolute inset-x-0 z-10 flex flex-col items-center px-4 text-center">
-        <h2 className="hero-names flex flex-col items-center leading-[0.9]">
-          <span className="h-name font-script text-maroon-gradient px-6 drop-shadow-[0_2px_0_rgba(255,248,236,.8)]">{wedding.bride.name}</span>
-          <span className="h-amp font-script my-1 text-[clamp(2rem,7vw,3.8rem)] text-[#b8873f]">&amp;</span>
-          <span className="h-name font-script text-maroon-gradient px-6 drop-shadow-[0_2px_0_rgba(255,248,236,.8)]">{wedding.groom.name}</span>
+        <h2 className="hero-names flex flex-col items-center leading-[1.05]">
+          <span
+            className="h-name font-royal font-semibold tracking-[0.14em] text-[#4d0f20] uppercase"
+            style={{ textShadow: "0 2px 18px rgba(255, 248, 232, 0.95), 0 1px 2px rgba(255, 248, 232, 0.9)" }}
+          >
+            {wedding.bride.name}
+          </span>
+          <span
+            className="h-amp my-1 font-serif text-[clamp(1.6rem,4.5vw,2.6rem)] font-medium text-[#9e6e22] italic"
+            style={{ textShadow: "0 1px 12px rgba(255, 248, 232, 0.95)" }}
+          >
+            &amp;
+          </span>
+          <span
+            className="h-name font-royal font-semibold tracking-[0.14em] text-[#4d0f20] uppercase"
+            style={{ textShadow: "0 2px 18px rgba(255, 248, 232, 0.95), 0 1px 2px rgba(255, 248, 232, 0.9)" }}
+          >
+            {wedding.groom.name}
+          </span>
         </h2>
-        <div className="hero-tagblock flex flex-col items-center">
-          <p className="h-tag mt-3 font-serif text-[clamp(1.05rem,3.6vw,1.5rem)] text-[#5a1a2b] italic">{wedding.copy.heroTagline}</p>
-          <div className="h-tag mt-2 flex items-center gap-3">
-            <Bell className="w-4" />
-            <span className="eyebrow text-[0.65rem] text-[#8a5a2a]">{wedding.weddingDateLabel}</span>
-            <Bell className="w-4" delay={0.5} />
-          </div>
-        </div>
       </div>
 
       {/* Scroll cue */}

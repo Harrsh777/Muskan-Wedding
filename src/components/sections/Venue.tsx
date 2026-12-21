@@ -3,13 +3,15 @@
 import { useRef, useState } from "react";
 import { CalendarDays, MapPin, Navigation } from "lucide-react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { mapsDirectionsUrl, mapsEmbedUrl, wedding } from "@/config/wedding";
+import { mapsDirectionsUrl, mapsEmbedUrl } from "@/config/wedding";
+import { useWedding } from "../WeddingContext";
 import { Palace } from "../art/Architecture";
 import { CornerFlourish, Diya, OrnateDivider } from "../art/Decor";
 import MagneticButton from "../ui/MagneticButton";
 import RevealText from "../ui/RevealText";
 
 export default function Venue() {
+  const wedding = useWedding();
   const root = useRef<HTMLElement>(null);
   const [mapOn, setMapOn] = useState(false);
 
@@ -63,6 +65,7 @@ export default function Venue() {
           {/* details */}
           <div>
             <div className="vn-detail space-y-5 text-center lg:text-left">
+              {v.label && <p className="eyebrow text-[0.66rem] text-[#a87b37]">{v.label}</p>}
               <h3 className="font-display text-[clamp(1.8rem,4vw,2.6rem)] text-[#5a1a2b]">{v.name}</h3>
               <p className="flex items-start justify-center gap-3 font-serif text-xl leading-snug text-[#4a2a22] lg:justify-start">
                 <MapPin className="mt-1 shrink-0 text-[#b8873f]" size={20} aria-hidden /> {v.address}
@@ -71,7 +74,7 @@ export default function Venue() {
                 <CalendarDays className="mt-1 shrink-0 text-[#b8873f]" size={20} aria-hidden /> {v.timings}
               </p>
               <div className="pt-2">
-                <MagneticButton href={mapsDirectionsUrl()} target="_blank" ariaLabel="Get directions in Google Maps">
+                <MagneticButton href={mapsDirectionsUrl(v)} target="_blank" ariaLabel="Get directions in Google Maps">
                   <Navigation size={16} aria-hidden /> Get Directions
                 </MagneticButton>
               </div>
@@ -85,7 +88,7 @@ export default function Venue() {
                   {mapOn ? (
                     <iframe
                       title={`Map to ${v.name}`}
-                      src={mapsEmbedUrl()}
+                      src={mapsEmbedUrl(v)}
                       className="h-full w-full border-0"
                       style={{ filter: "sepia(.35) saturate(.9) hue-rotate(-8deg)" }}
                       loading="lazy"
@@ -100,6 +103,36 @@ export default function Venue() {
             </div>
           </div>
         </div>
+
+        {wedding.secondaryVenue && (
+          <div className="parchment frame-gold relative mx-auto mt-16 max-w-4xl rounded-[24px] px-6 py-10 sm:px-12">
+            <CornerFlourish className="pointer-events-none absolute top-2 left-2 w-10" />
+            <CornerFlourish className="pointer-events-none absolute top-2 right-2 w-10 -scale-x-100" />
+            <div className="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
+              <div className="space-y-2.5">
+                {wedding.secondaryVenue.label && (
+                  <p className="eyebrow text-[0.65rem] text-[#a87b37]">{wedding.secondaryVenue.label}</p>
+                )}
+                <h3 className="font-display text-[clamp(1.4rem,3vw,2rem)] text-[#5a1a2b]">{wedding.secondaryVenue.name}</h3>
+                <p className="flex items-start justify-center gap-2.5 font-serif text-lg text-[#4a2a22] md:justify-start">
+                  <MapPin className="mt-1 shrink-0 text-[#b8873f]" size={18} aria-hidden /> {wedding.secondaryVenue.address}
+                </p>
+                <p className="flex items-start justify-center gap-2.5 font-serif text-lg text-[#4a2a22] md:justify-start">
+                  <CalendarDays className="mt-1 shrink-0 text-[#b8873f]" size={18} aria-hidden /> {wedding.secondaryVenue.timings}
+                </p>
+              </div>
+              <div className="shrink-0">
+                <MagneticButton
+                  href={mapsDirectionsUrl(wedding.secondaryVenue)}
+                  target="_blank"
+                  ariaLabel={`Get directions to ${wedding.secondaryVenue.name}`}
+                >
+                  <Navigation size={16} aria-hidden /> Directions
+                </MagneticButton>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -2,7 +2,8 @@
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { CalendarDays, Clock, MapPin, Sparkles } from "lucide-react";
-import { wedding, type EventTheme, type WeddingEvent } from "@/config/wedding";
+import { type EventTheme, type WeddingEvent } from "@/config/wedding";
+import { useWedding } from "../WeddingContext";
 import { EventArt } from "../art/EventArt";
 import { GarlandBand, Mandala, OrnateDivider } from "../art/Decor";
 import RevealText from "../ui/RevealText";
@@ -141,6 +142,11 @@ function EventCard({ ev, index }: { ev: WeddingEvent; index: number }) {
 }
 
 export default function Events() {
+  const wedding = useWedding();
+  const nonWedding = wedding.events.filter((e) => e.theme !== "wedding");
+  const grandEvents = wedding.events.filter((e) => e.theme === "wedding");
+  const useTwoCol = nonWedding.length === 4 || nonWedding.length === 2;
+
   return (
     <section id="events" className="relative overflow-hidden pt-10 pb-28" aria-label="Wedding celebrations">
       <GarlandBand height={76} count={18} />
@@ -150,11 +156,18 @@ export default function Events() {
           <RevealText as="h2" text="The Celebrations" className="mt-3 font-script text-[clamp(3.2rem,10vw,6rem)] leading-none text-[#812e42]" />
           <OrnateDivider className="mx-auto mt-5 w-56" />
         </header>
-        <div className="mt-16 grid gap-8 md:grid-cols-3 md:gap-7">
-          {wedding.events.map((ev, i) => (
+        <div className={`mt-16 grid gap-8 md:gap-7 ${useTwoCol ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+          {nonWedding.map((ev, i) => (
             <EventCard key={ev.id} ev={ev} index={i} />
           ))}
         </div>
+        {grandEvents.length > 0 && (
+          <div className="mt-8 grid gap-8 md:gap-7">
+            {grandEvents.map((ev, i) => (
+              <EventCard key={ev.id} ev={ev} index={nonWedding.length + i} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

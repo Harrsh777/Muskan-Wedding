@@ -2,13 +2,14 @@
 
 import { useRef, useState } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { wedding } from "@/config/wedding";
+import { useWedding } from "../WeddingContext";
 import { DoorPanel, Gateway } from "../art/Architecture";
 import { Bell, Diya, FlowerTree, Garland, GarlandBand } from "../art/Decor";
 import { Peacock } from "../art/Figures";
 import MagneticButton from "../ui/MagneticButton";
 
 export default function Opening({ onBegin, onDone }: { onBegin: () => void; onDone: () => void }) {
+  const wedding = useWedding();
   const root = useRef<HTMLDivElement>(null);
   const [gone, setGone] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -142,22 +143,22 @@ export default function Opening({ onBegin, onDone }: { onBegin: () => void; onDo
 
       {/* words on the doors */}
       <div
-        className="op-content absolute inset-x-0 bottom-[7svh] z-10 mx-auto flex w-[min(100vw,620px)] flex-col items-center px-6 pt-6 pb-4 text-center sm:bottom-[9svh]"
-        style={{ background: "radial-gradient(50% 50% at 50% 50%, rgba(70,15,28,.38), transparent 75%)" }}
+        className="op-content absolute inset-x-0 bottom-[6svh] z-10 mx-auto flex w-[min(92vw,580px)] flex-col items-center rounded-[12px] border border-[#e3c178]/45 px-6 py-7 text-center shadow-[0_24px_60px_-20px_rgba(30,5,12,0.85)] backdrop-blur-sm sm:bottom-[8svh] sm:px-10 sm:py-8"
+        style={{ background: "linear-gradient(180deg, rgba(64,14,26,0.88) 0%, rgba(44,9,18,0.92) 100%)" }}
       >
-        <p className="op-line font-deva text-lg text-[#fff1c9] drop-shadow-[0_2px_6px_rgba(60,10,20,.6)] sm:text-2xl">{wedding.invocation}</p>
-        <p className="op-line eyebrow mt-4 text-[#ffe9bb] drop-shadow-[0_1px_4px_rgba(60,10,20,.7)]">You are cordially invited to</p>
-        <h1 className="mt-3 flex flex-col items-center leading-[0.95]">
-          <span className="op-name font-script text-gold-gradient text-[clamp(3.6rem,17vw,8rem)] drop-shadow-[0_3px_10px_rgba(60,10,20,.45)]">{wedding.bride.name}</span>
-          <span className="op-name font-script text-[clamp(2rem,8vw,3.6rem)] text-[#ffe3a6]">&amp;</span>
-          <span className="op-name font-script text-gold-gradient text-[clamp(3.6rem,17vw,8rem)] drop-shadow-[0_3px_10px_rgba(60,10,20,.45)]">{wedding.groom.name}</span>
+        <p className="op-line font-deva text-lg text-[#f0d596] sm:text-xl">{wedding.invocation}</p>
+        <p className="op-line eyebrow mt-3 text-[0.65rem] tracking-[0.34em] text-[#e6c373]">You are cordially invited to</p>
+        <h1 className="mt-4 flex flex-col items-center justify-center leading-[1.08]">
+          <span className="op-name font-royal text-[clamp(2.4rem,11vw,4.5rem)] font-semibold tracking-[0.14em] text-[#fffaf0] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">{wedding.bride.name}</span>
+          <span className="op-name my-0.5 font-serif text-[clamp(1.3rem,5vw,2rem)] text-[#e6c373] italic">&amp;</span>
+          <span className="op-name font-royal text-[clamp(2.4rem,11vw,4.5rem)] font-semibold tracking-[0.14em] text-[#fffaf0] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">{wedding.groom.name}</span>
         </h1>
-        <div className="op-cta mt-6 sm:mt-8">
+        <div className="op-cta mt-6 sm:mt-7">
           <MagneticButton onClick={enter} disabled={busy} ariaLabel="Enter the celebration">
             <span aria-hidden>✦</span> Enter the Celebration <span aria-hidden>✦</span>
           </MagneticButton>
         </div>
-        <p className="op-line mt-4 font-serif text-sm text-[#ffe9bb]/90 italic">Turn your sound on for the full experience</p>
+        <p className="op-line mt-4 font-serif text-sm text-[#f3e3c8]/85 italic">Turn your sound on for the full experience</p>
       </div>
 
       <div className="op-flash pointer-events-none absolute inset-0 opacity-0" style={{ background: "radial-gradient(circle, #fffdf3, #fff1cf 60%, #ffe2a6)" }} />

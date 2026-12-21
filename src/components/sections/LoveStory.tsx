@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { wedding, type StoryChapter } from "@/config/wedding";
+import { type StoryChapter } from "@/config/wedding";
+import { useWedding } from "../WeddingContext";
 import { Diya, Mandala, OrnateDivider } from "../art/Decor";
 import RevealText from "../ui/RevealText";
 
@@ -39,6 +40,7 @@ function Frame({ ch, index, onOpen }: { ch: StoryChapter; index: number; onOpen:
 }
 
 export default function LoveStory() {
+  const wedding = useWedding();
   const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState<number | null>(null);
 
