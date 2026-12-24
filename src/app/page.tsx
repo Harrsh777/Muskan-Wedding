@@ -7,7 +7,7 @@ const sides = [
     href: "/bride",
     badge: "Bride's Side",
     name: brideWedding.bride.name,
-    subtitle: "Smt. Rita & Shri Vijay Srivastava",
+    subtitle: "Smt. Reeta & Shri Vijay Srivastava",
     date: "28 – 30 January 2027",
     location: "Hotel Cozzet Royale · Kanpur",
     cta: "Open Bride's Invitation",

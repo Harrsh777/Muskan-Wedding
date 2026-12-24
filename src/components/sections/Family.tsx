@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { MapPin, Phone } from "lucide-react";
 import { useWedding } from "../WeddingContext";
 import { CornerFlourish, Mandala, OrnateDivider } from "../art/Decor";
-import RevealText from "../ui/RevealText";
 
 export default function Family() {
   const { family } = useWedding();
@@ -15,13 +14,7 @@ export default function Family() {
       <Mandala className="spin-slower pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[860px] -translate-x-1/2 -translate-y-1/2 opacity-15" />
 
       <div className="mx-auto max-w-5xl">
-        <header className="text-center">
-          <p className="eyebrow text-[#a87b37]">With love &amp; blessings</p>
-          <RevealText as="h2" text="The Family" className="mt-3 font-script text-[clamp(3rem,9vw,5.2rem)] leading-none text-[#812e42]" />
-          <OrnateDivider className="mx-auto mt-5 w-52" />
-        </header>
-
-        <div className="mt-14 grid gap-8 md:grid-cols-2">
+        <div className="mt-4 grid gap-8 md:grid-cols-2">
           {/* Darshanabhilashi */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}

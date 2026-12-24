@@ -36,7 +36,11 @@ export default function Venue() {
       <div className="mx-auto max-w-6xl">
         <header className="text-center">
           <p className="eyebrow text-[#a87b37]">The Venue</p>
-          <RevealText as="h2" text="A Royal Destination" className="mt-3 font-script text-[clamp(3rem,9vw,5.5rem)] leading-none text-[#812e42]" />
+          <RevealText
+            as="h2"
+            text="A Royal Destination"
+            className="mt-3 font-royal text-[clamp(1.85rem,4.8vw,3.1rem)] font-semibold tracking-[0.08em] leading-tight text-[#812e42] uppercase"
+          />
           <OrnateDivider className="mx-auto mt-5 w-56" />
         </header>
 

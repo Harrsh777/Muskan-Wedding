@@ -43,7 +43,7 @@ const themes: Record<EventTheme, { bg: string; ink: string; accent: string; sub:
   },
 };
 
-function EventCard({ ev, index }: { ev: WeddingEvent; index: number }) {
+function EventCard({ ev, index, compact = false }: { ev: WeddingEvent; index: number; compact?: boolean }) {
   const t = themes[ev.theme];
   const grand = ev.theme === "wedding";
   const mx = useMotionValue(0);
@@ -78,7 +78,11 @@ function EventCard({ ev, index }: { ev: WeddingEvent; index: number }) {
         transition={{ type: "spring", stiffness: 200, damping: 20 }}
         style={{ rotateX: rx, rotateY: ry, background: t.bg, color: t.ink, transformStyle: "preserve-3d" }}
         className={`relative h-full overflow-hidden shadow-[0_30px_60px_-30px_rgba(90,26,43,.55)] ${
-          grand ? "rounded-t-[200px] rounded-b-[28px] px-6 pt-14 pb-12 sm:px-14 md:rounded-t-[320px]" : "rounded-t-[160px] rounded-b-[24px] px-7 pt-12 pb-10"
+          grand
+            ? "rounded-t-[200px] rounded-b-[28px] px-6 pt-14 pb-12 sm:px-14 md:rounded-t-[320px]"
+            : compact
+              ? "rounded-t-[130px] rounded-b-[22px] px-5 pt-10 pb-8"
+              : "rounded-t-[160px] rounded-b-[24px] px-7 pt-12 pb-10"
         }`}
       >
         {/* pattern + borders */}
@@ -98,7 +102,7 @@ function EventCard({ ev, index }: { ev: WeddingEvent; index: number }) {
         {grand && <Mandala stroke="#f3d48e" className="spin-slower pointer-events-none absolute -top-40 left-1/2 w-[520px] -translate-x-1/2 opacity-25" />}
 
         <div className={`relative flex flex-col items-center text-center ${grand ? "md:flex-row md:items-center md:gap-14 md:text-left" : ""}`} style={{ transform: "translateZ(30px)" }}>
-          <div className={`${grand ? "h-48 w-56 md:h-64 md:w-72" : "h-36 w-36"} shrink-0 transition-transform duration-700 group-hover:scale-105`}>
+          <div className={`${grand ? "h-48 w-56 md:h-64 md:w-72" : compact ? "h-28 w-28" : "h-36 w-36"} shrink-0 transition-transform duration-700 group-hover:scale-105`}>
             <EventArt theme={ev.theme} />
           </div>
           <div className="mt-5 md:mt-0">
@@ -107,14 +111,14 @@ function EventCard({ ev, index }: { ev: WeddingEvent; index: number }) {
                 <Sparkles size={14} /> The Grand Celebration <Sparkles size={14} />
               </p>
             )}
-            <h3 className={`font-display tracking-[0.18em] uppercase ${grand ? "text-[clamp(1.8rem,4.6vw,3rem)]" : "text-2xl"}`} style={{ color: t.accent }}>
+            <h3 className={`font-display tracking-[0.16em] uppercase ${grand ? "text-[clamp(1.8rem,4.6vw,3rem)]" : compact ? "text-xl" : "text-2xl"}`} style={{ color: t.accent }}>
               {ev.name}
             </h3>
-            <p className={`mt-2 font-serif italic ${grand ? "text-[clamp(1.4rem,3vw,2rem)]" : "text-lg"}`} style={{ color: t.sub }}>
+            <p className={`mt-2 font-serif italic ${grand ? "text-[clamp(1.4rem,3vw,2rem)]" : compact ? "text-base" : "text-lg"}`} style={{ color: t.sub }}>
               {ev.tagline}
             </p>
-            <div className={`mx-auto my-5 h-px w-24 ${grand ? "md:mx-0" : ""}`} style={{ background: t.accent, opacity: 0.6 }} />
-            <ul className={`space-y-2.5 font-sans text-[0.95rem] ${grand ? "md:text-base" : ""}`}>
+            <div className={`mx-auto my-4 h-px w-20 ${grand ? "md:mx-0 md:my-5 md:w-24" : ""}`} style={{ background: t.accent, opacity: 0.6 }} />
+            <ul className={`space-y-2 font-sans ${grand ? "md:text-base" : compact ? "text-[0.86rem]" : "text-[0.95rem]"}`}>
               <li className={`flex items-center justify-center gap-2.5 ${grand ? "md:justify-start" : ""}`}>
                 <CalendarDays size={16} style={{ color: t.accent }} aria-hidden /> <span>{ev.date}</span>
               </li>
@@ -145,20 +149,24 @@ export default function Events() {
   const wedding = useWedding();
   const nonWedding = wedding.events.filter((e) => e.theme !== "wedding");
   const grandEvents = wedding.events.filter((e) => e.theme === "wedding");
-  const useTwoCol = nonWedding.length === 4 || nonWedding.length === 2;
+  const isFour = nonWedding.length === 4;
 
   return (
     <section id="events" className="relative overflow-hidden pt-10 pb-28" aria-label="Wedding celebrations">
       <GarlandBand height={76} count={18} />
-      <div className="relative mx-auto mt-12 max-w-6xl px-5 sm:px-8">
+      <div className={`relative mx-auto mt-12 px-5 sm:px-8 ${isFour ? "max-w-[84rem]" : "max-w-6xl"}`}>
         <header className="text-center">
           <p className="eyebrow text-[#a87b37]">Join us for</p>
           <RevealText as="h2" text="The Celebrations" className="mt-3 font-script text-[clamp(3.2rem,10vw,6rem)] leading-none text-[#812e42]" />
           <OrnateDivider className="mx-auto mt-5 w-56" />
         </header>
-        <div className={`mt-16 grid gap-8 md:gap-7 ${useTwoCol ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+        <div
+          className={`mt-16 grid gap-6 md:gap-5 ${
+            isFour ? "sm:grid-cols-2 lg:grid-cols-4" : nonWedding.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+          }`}
+        >
           {nonWedding.map((ev, i) => (
-            <EventCard key={ev.id} ev={ev} index={i} />
+            <EventCard key={ev.id} ev={ev} index={i} compact={isFour} />
           ))}
         </div>
         {grandEvents.length > 0 && (

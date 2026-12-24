@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { useWedding } from "../WeddingContext";
+import { useWedding, useWeddingSide } from "../WeddingContext";
 import Temple from "../art/Temple";
 import { Couple, Peacock } from "../art/Figures";
 import { Diya, FlowerTree, Garland, GarlandBand } from "../art/Decor";
@@ -36,6 +36,9 @@ const trees = [
 
 export default function Hero({ entered, onScrollCue }: { entered: boolean; onScrollCue: () => void }) {
   const wedding = useWedding();
+  const side = useWeddingSide();
+  const firstPerson = side === "groom" ? wedding.groom : wedding.bride;
+  const secondPerson = side === "groom" ? wedding.bride : wedding.groom;
   const root = useRef<HTMLElement>(null);
   const intro = useRef<gsap.core.Timeline | null>(null);
 
@@ -236,26 +239,23 @@ export default function Hero({ entered, onScrollCue }: { entered: boolean; onScr
         </div>
       </Layer>
 
-      {/* Names — clean, sharp display with Cinzel */}
-      <div className="h-title hero-title absolute inset-x-0 z-10 flex flex-col items-center px-4 text-center">
-        <h2 className="hero-names flex flex-col items-center leading-[1.05]">
+      {/* Names — clean, sharp display with Cinzel and high-contrast backdrop */}
+      <div className="h-title hero-title pointer-events-none absolute inset-x-0 z-10 flex flex-col items-center px-4 text-center">
+        <h2 className="hero-names flex flex-col items-center gap-2 leading-[1.05]">
           <span
-            className="h-name font-royal font-semibold tracking-[0.14em] text-[#4d0f20] uppercase"
-            style={{ textShadow: "0 2px 18px rgba(255, 248, 232, 0.95), 0 1px 2px rgba(255, 248, 232, 0.9)" }}
+            className="h-name rounded-full border border-[#d6ae69]/65 bg-[#fff8ec]/88 px-6 py-2 font-royal font-semibold tracking-[0.14em] text-[#4d0f20] uppercase shadow-[0_10px_32px_-12px_rgba(77,15,32,0.35)] backdrop-blur-md"
           >
-            {wedding.bride.name}
+            {firstPerson.name}
           </span>
           <span
-            className="h-amp my-1 font-serif text-[clamp(1.6rem,4.5vw,2.6rem)] font-medium text-[#9e6e22] italic"
-            style={{ textShadow: "0 1px 12px rgba(255, 248, 232, 0.95)" }}
+            className="h-amp flex h-10 w-10 items-center justify-center rounded-full border border-[#d6ae69]/55 bg-[#fff8ec]/85 font-serif text-[clamp(1.25rem,3.5vw,1.8rem)] font-medium text-[#8a5a18] italic shadow-[0_6px_18px_-8px_rgba(77,15,32,0.28)] backdrop-blur-md"
           >
             &amp;
           </span>
           <span
-            className="h-name font-royal font-semibold tracking-[0.14em] text-[#4d0f20] uppercase"
-            style={{ textShadow: "0 2px 18px rgba(255, 248, 232, 0.95), 0 1px 2px rgba(255, 248, 232, 0.9)" }}
+            className="h-name rounded-full border border-[#d6ae69]/65 bg-[#fff8ec]/88 px-6 py-2 font-royal font-semibold tracking-[0.14em] text-[#4d0f20] uppercase shadow-[0_10px_32px_-12px_rgba(77,15,32,0.35)] backdrop-blur-md"
           >
-            {wedding.groom.name}
+            {secondPerson.name}
           </span>
         </h2>
       </div>

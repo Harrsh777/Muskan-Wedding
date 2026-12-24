@@ -2,13 +2,17 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { useWedding } from "../WeddingContext";
+import { useWedding, useWeddingSide } from "../WeddingContext";
 import { Pillar } from "../art/Architecture";
 import { Peacock } from "../art/Figures";
 import { Diya, FlowerTree, Ganesha, Garland, GarlandBand, OrnateDivider } from "../art/Decor";
 
 export default function Invitation() {
   const wedding = useWedding();
+  const side = useWeddingSide();
+  const isGroom = side === "groom";
+  const first = isGroom ? wedding.groom : wedding.bride;
+  const second = isGroom ? wedding.bride : wedding.groom;
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -93,43 +97,58 @@ export default function Invitation() {
           <p className="inv-line font-serif text-[clamp(1rem,2.2svh,1.2rem)] text-[#5a3a2a] italic">
             {wedding.invitationBody ? "With the boundless grace of the Almighty," : "With the blessings of our elders,"}
           </p>
-          {wedding.bride.grandparents && (
+          {first.grandparents && (
             <>
-              <p className="inv-line mt-2 eyebrow text-[0.62rem] text-[#a87b37]">Granddaughter of</p>
+              <p className="inv-line mt-2 eyebrow text-[0.62rem] text-[#a87b37]">
+                {isGroom ? "Grandson of" : "Granddaughter of"}
+              </p>
               <p className="inv-line mt-0.5 max-w-[36ch] font-serif text-[clamp(0.95rem,2svh,1.1rem)] leading-snug text-[#5a3a2a]">
-                {wedding.bride.grandparents}
+                {first.grandparents}
               </p>
             </>
           )}
-          <p className="inv-line mt-2 font-display text-[clamp(1rem,2.4svh,1.28rem)] font-medium text-[#4a2a22]">{wedding.bride.parents}</p>
+          {first.grandparents && (
+            <p className="inv-line mt-2 eyebrow text-[0.62rem] text-[#a87b37]">
+              {isGroom ? "And Son of" : "And Daughter of"}
+            </p>
+          )}
+          <p className="inv-line mt-1 font-display text-[clamp(1rem,2.4svh,1.28rem)] font-medium text-[#4a2a22]">{first.parents}</p>
           <p className="inv-line mt-2 max-w-[32ch] font-serif text-[clamp(0.98rem,2.1svh,1.15rem)] leading-snug text-[#5a3a2a]">
-            joyfully invite you to celebrate the wedding of their beloved daughter
+            {isGroom
+              ? "joyfully invite you to celebrate the wedding of their beloved son"
+              : "joyfully invite you to celebrate the wedding of their beloved daughter"}
           </p>
 
-          <h3 className="mt-2 flex flex-col items-center leading-none">
-            {wedding.bride.epithet && (
-              <span className="inv-line font-deva mb-0.5 text-[0.85rem] text-[#a87b37]">{wedding.bride.epithet}</span>
+          <h3 className="mt-3 flex flex-col items-center leading-tight">
+            {first.epithet && (
+              <span className="inv-line font-deva mb-0.5 text-[0.85rem] text-[#a87b37]">{first.epithet}</span>
             )}
-            <span className="inv-name font-script text-maroon-gradient px-3 text-[clamp(2.8rem,8svh,4.4rem)]">{wedding.bride.name}</span>
-            <span className="inv-line font-script my-1 text-[clamp(1.6rem,4svh,2.2rem)] text-[#b8873f]">and</span>
-            {wedding.groom.epithet && (
-              <span className="inv-line font-deva mb-0.5 text-[0.85rem] text-[#a87b37]">{wedding.groom.epithet}</span>
+            <span className="inv-name font-royal text-maroon-gradient px-3 text-[clamp(1.9rem,4.6svh,2.75rem)] font-semibold tracking-[0.08em] uppercase">
+              {first.displayName ?? first.name}
+            </span>
+            <span className="inv-line font-serif my-1 text-[clamp(1.3rem,3svh,1.8rem)] text-[#b8873f] italic">and</span>
+            {second.epithet && (
+              <span className="inv-line font-deva mb-0.5 text-[0.85rem] text-[#a87b37]">{second.epithet}</span>
             )}
-            <span className="inv-name font-script text-maroon-gradient px-3 text-[clamp(2.8rem,8svh,4.4rem)]">
-              {wedding.groom.displayName ?? wedding.groom.name}
+            <span className="inv-name font-royal text-maroon-gradient px-3 text-[clamp(1.9rem,4.6svh,2.75rem)] font-semibold tracking-[0.08em] uppercase">
+              {second.displayName ?? second.name}
             </span>
           </h3>
 
-          {wedding.groom.grandparents && (
+          {second.grandparents && (
             <>
-              <p className="inv-line mt-3 eyebrow text-[0.62rem] text-[#a87b37]">Grandson of</p>
+              <p className="inv-line mt-3 eyebrow text-[0.62rem] text-[#a87b37]">
+                {isGroom ? "Granddaughter of" : "Grandson of"}
+              </p>
               <p className="inv-line mt-0.5 max-w-[36ch] font-serif text-[clamp(0.95rem,2svh,1.1rem)] leading-snug text-[#5a3a2a]">
-                {wedding.groom.grandparents}
+                {second.grandparents}
               </p>
             </>
           )}
-          <p className="inv-line mt-2 eyebrow text-[0.66rem] text-[#a87b37]">Beloved son of</p>
-          <p className="inv-line mt-1 font-display text-[clamp(1rem,2.4svh,1.22rem)] font-medium text-[#4a2a22]">{wedding.groom.parents}</p>
+          <p className="inv-line mt-2 eyebrow text-[0.66rem] text-[#a87b37]">
+            {isGroom ? "Beloved daughter of" : "Beloved son of"}
+          </p>
+          <p className="inv-line mt-1 font-display text-[clamp(1rem,2.4svh,1.22rem)] font-medium text-[#4a2a22]">{second.parents}</p>
           <div className="inv-line absolute -bottom-5 left-1/2 flex -translate-x-1/2 gap-6">
             <Diya className="w-9" />
             <Diya className="w-11" delay={0.3} />

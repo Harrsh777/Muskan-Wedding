@@ -66,7 +66,7 @@ export interface VenueDetails {
 }
 
 export interface WeddingConfig {
-  bride: { name: string; parents: string; grandparents?: string; epithet?: string };
+  bride: { name: string; displayName?: string; parents: string; grandparents?: string; epithet?: string };
   groom: { name: string; displayName?: string; parents: string; grandparents?: string; epithet?: string };
   weddingDateTime: string;
   weddingDateLabel: string;
@@ -123,7 +123,7 @@ export const wedding: WeddingConfig = {
     {
       id: "haldi",
       theme: "haldi",
-      name: "Haldi · हल्दी",
+      name: "Haldi",
       tagline: "A little sunshine, turmeric and joyful blessings.",
       date: "Thursday, 28 January 2027",
       time: "11:00 AM",
@@ -133,7 +133,7 @@ export const wedding: WeddingConfig = {
     {
       id: "matripujan",
       theme: "sangeet",
-      name: "Matri Pujan · मातृपूजन",
+      name: "Matri Pujan",
       tagline: "Seeking the sacred blessings of mothers and elders.",
       date: "Thursday, 28 January 2027",
       time: "4:00 PM",
@@ -143,7 +143,7 @@ export const wedding: WeddingConfig = {
     {
       id: "mehendi",
       theme: "mehendi",
-      name: "Mehendi · मेंहदी",
+      name: "Mehendi",
       tagline: "A celebration of colors, laughter and beautiful traditions.",
       date: "Thursday, 28 January 2027",
       time: "6:00 PM",
@@ -153,7 +153,7 @@ export const wedding: WeddingConfig = {
     {
       id: "wedding",
       theme: "wedding",
-      name: "Baraat Nikasi · बारात निकासी",
+      name: "Baraat Nikasi",
       tagline: "The royal procession begins.",
       date: "Friday, 29 January 2027",
       time: "4:00 PM",
@@ -250,14 +250,12 @@ export const wedding: WeddingConfig = {
 export const brideWedding: WeddingConfig = {
   bride: {
     name: "Muskan",
-    epithet: "हृदयकणिका",
     grandparents: "Smt. Pushplata Srivastava & Late Mahendra Swaroop Srivastava",
-    parents: "Smt. Rita & Shri Vijay Srivastava",
+    parents: "Smt. Reeta & Shri Vijay Srivastava",
   },
   groom: {
     name: "Mohak",
     displayName: "Mohak (Atin)",
-    epithet: "हृदयांश",
     grandparents: "Late Kamini Srivastava & Late Prem Prakash Srivastava",
     parents: "Smt. Abhilasha Srivastava & Late Vijay Kumar Srivastava",
   },
@@ -293,20 +291,20 @@ export const brideWedding: WeddingConfig = {
     {
       id: "haldi",
       theme: "haldi",
-      name: "Haldi · हल्दी",
+      name: "Haldi",
       tagline: "A little sunshine, turmeric and joyful blessings.",
       date: "Thursday, 28 January 2027",
-      time: "12:00 PM (दोपहर 12 बजे)",
-      venue: "Samriddhi Lawn (समृधी लॉन)",
+      time: "12:00 PM",
+      venue: "Samriddhi Lawn",
       address: "150, E-Block, Shyam Nagar, Kanpur (Near Oxford School)",
     },
     {
       id: "matripujan",
       theme: "sangeet",
-      name: "Matri Pujan · मातृपूजन",
+      name: "Matri Pujan",
       tagline: "Seeking the sacred blessings of mothers and elders.",
       date: "Thursday, 28 January 2027",
-      time: "4:00 PM (सायं 4 बजे)",
+      time: "4:00 PM",
       venue: "Shyam Nagar, Kanpur",
       address: "Kanpur, Uttar Pradesh",
       note: "Manglik Karyakram",
@@ -314,41 +312,30 @@ export const brideWedding: WeddingConfig = {
     {
       id: "mehendi",
       theme: "mehendi",
-      name: "Mehendi · मेंहदी",
+      name: "Mehendi",
       tagline: "A celebration of colors, laughter and beautiful traditions.",
       date: "Thursday, 28 January 2027",
-      time: "5:00 PM (सायं 5 बजे)",
-      venue: "Samriddhi Lawn (समृधी लॉन)",
+      time: "5:00 PM",
+      venue: "Samriddhi Lawn",
       address: "150, E-Block, Shyam Nagar, Kanpur (Near Oxford School)",
     },
     {
       id: "sangeet",
       theme: "sangeet",
-      name: "Sangeet · संगीत",
+      name: "Sangeet",
       tagline: "An evening filled with music, dance and unforgettable memories.",
       date: "Thursday, 28 January 2027",
-      time: "6:00 PM (सायं 6 बजे)",
-      venue: "Samriddhi Lawn (समृधी लॉन)",
+      time: "6:00 PM",
+      venue: "Samriddhi Lawn",
       address: "150, E-Block, Shyam Nagar, Kanpur (Near Oxford School)",
     },
     {
       id: "wedding",
       theme: "wedding",
-      name: "Shubh Vivah · शुभ विवाह",
-      tagline: "दाम्पत्य सूत्र बन्धन — The beginning of forever.",
+      name: "Shubh Vivah",
+      tagline: "The beginning of forever.",
       date: "Friday, 29 January 2027",
-      time: "8:00 PM (सायं 8 बजे)",
-      venue: "Hotel Cozzet Royale",
-      address: "Fazalganj Chauraha, Near Shatabdi Travels, Kanpur",
-      note: "Followed by Bheegi Palken (Vidaai) on Saturday, 30 January 2027",
-    },
-    {
-      id: "vidaai",
-      theme: "mehendi",
-      name: "Bheegi Palken · भीगी पलकें",
-      tagline: "A heartfelt farewell filled with love and lifelong blessings.",
-      date: "Saturday, 30 January 2027",
-      time: "दिन शनिवार",
+      time: "8:00 PM",
       venue: "Hotel Cozzet Royale",
       address: "Fazalganj Chauraha, Near Shatabdi Travels, Kanpur",
     },
@@ -410,7 +397,7 @@ export const brideWedding: WeddingConfig = {
     },
     sender: {
       title: "प्रेषक · From",
-      names: "Smt. Rita & Shri Vijay Srivastava",
+      names: "Smt. Reeta & Shri Vijay Srivastava",
       address: "79-B Block, Shyam Nagar, Kanpur",
       phones: ["9389193148", "9415486441"],
     },
@@ -427,7 +414,7 @@ export const brideWedding: WeddingConfig = {
   seo: {
     title: "Muskan & Mohak · Bride's Side Wedding Invitation",
     description:
-      "Smt. Rita & Shri Vijay Srivastava joyfully invite you to celebrate the wedding of Muskan & Mohak (Atin) — 29 January 2027, Kanpur.",
+      "Smt. Reeta & Shri Vijay Srivastava joyfully invite you to celebrate the wedding of Muskan & Mohak (Atin) — 29 January 2027, Kanpur.",
   },
 };
 

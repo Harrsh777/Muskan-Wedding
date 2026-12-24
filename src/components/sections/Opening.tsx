@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { useWedding } from "../WeddingContext";
+import { useWedding, useWeddingSide } from "../WeddingContext";
 import { DoorPanel, Gateway } from "../art/Architecture";
 import { Bell, Diya, FlowerTree, Garland, GarlandBand } from "../art/Decor";
 import { Peacock } from "../art/Figures";
@@ -10,6 +10,9 @@ import MagneticButton from "../ui/MagneticButton";
 
 export default function Opening({ onBegin, onDone }: { onBegin: () => void; onDone: () => void }) {
   const wedding = useWedding();
+  const side = useWeddingSide();
+  const firstPerson = side === "groom" ? wedding.groom : wedding.bride;
+  const secondPerson = side === "groom" ? wedding.bride : wedding.groom;
   const root = useRef<HTMLDivElement>(null);
   const [gone, setGone] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -149,9 +152,9 @@ export default function Opening({ onBegin, onDone }: { onBegin: () => void; onDo
         <p className="op-line font-deva text-lg text-[#f0d596] sm:text-xl">{wedding.invocation}</p>
         <p className="op-line eyebrow mt-3 text-[0.65rem] tracking-[0.34em] text-[#e6c373]">You are cordially invited to</p>
         <h1 className="mt-4 flex flex-col items-center justify-center leading-[1.08]">
-          <span className="op-name font-royal text-[clamp(2.4rem,11vw,4.5rem)] font-semibold tracking-[0.14em] text-[#fffaf0] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">{wedding.bride.name}</span>
+          <span className="op-name font-royal text-[clamp(2.4rem,11vw,4.5rem)] font-semibold tracking-[0.14em] text-[#fffaf0] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">{firstPerson.name}</span>
           <span className="op-name my-0.5 font-serif text-[clamp(1.3rem,5vw,2rem)] text-[#e6c373] italic">&amp;</span>
-          <span className="op-name font-royal text-[clamp(2.4rem,11vw,4.5rem)] font-semibold tracking-[0.14em] text-[#fffaf0] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">{wedding.groom.name}</span>
+          <span className="op-name font-royal text-[clamp(2.4rem,11vw,4.5rem)] font-semibold tracking-[0.14em] text-[#fffaf0] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">{secondPerson.name}</span>
         </h1>
         <div className="op-cta mt-6 sm:mt-7">
           <MagneticButton onClick={enter} disabled={busy} ariaLabel="Enter the celebration">

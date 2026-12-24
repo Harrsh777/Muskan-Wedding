@@ -2,13 +2,16 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { useWedding } from "../WeddingContext";
+import { useWedding, useWeddingSide } from "../WeddingContext";
 import Temple from "../art/Temple";
 import { Diya, GarlandBand, Mandala } from "../art/Decor";
 import RevealText from "../ui/RevealText";
 
 export default function Finale() {
   const wedding = useWedding();
+  const side = useWeddingSide();
+  const firstName = side === "groom" ? wedding.groom.name : wedding.bride.name;
+  const secondName = side === "groom" ? wedding.bride.name : wedding.groom.name;
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -72,9 +75,9 @@ export default function Finale() {
         </div>
 
         <h2 className="fn-name mt-8 flex flex-wrap items-baseline justify-center gap-x-3 font-script text-[clamp(3.4rem,12vw,7rem)] leading-none">
-          <span className="text-maroon-gradient">{wedding.bride.name}</span>
+          <span className="text-maroon-gradient">{firstName}</span>
           <span className="text-[#b8873f]">&amp;</span>
-          <span className="text-maroon-gradient">{wedding.groom.name}</span>
+          <span className="text-maroon-gradient">{secondName}</span>
         </h2>
         <RevealText as="p" text={wedding.copy.finaleNote} className="mx-auto mt-6 max-w-xl font-serif text-[clamp(1.15rem,3vw,1.5rem)] text-[#4a2a22]" />
       </div>
@@ -97,7 +100,7 @@ export default function Finale() {
       <footer className="relative border-t border-[#d6ae69]/50 bg-[#812e42] px-6 py-8 text-center text-[#f3dfae]">
         <p className="font-script text-3xl">{wedding.copy.footer}</p>
         <p className="mt-2 font-sans text-[0.68rem] tracking-[0.3em] uppercase opacity-80">
-          {wedding.bride.name} &amp; {wedding.groom.name} · {wedding.weddingDateTime.slice(0, 4)}
+          {firstName} &amp; {secondName} · {wedding.weddingDateTime.slice(0, 4)}
         </p>
       </footer>
     </section>
