@@ -48,7 +48,7 @@ export default function Hero({ entered, onScrollCue }: { entered: boolean; onScr
       if (reduce) return;
 
       /* Intro: prepared now, played when the doors open */
-      const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out", force3D: true } });
       tl.from(".h-sky", { scale: 1.25, duration: 2.4, ease: "power2.out" }, 0)
         .from(".h-sun", { opacity: 0, scale: 0.4, duration: 2 }, 0)
         .fromTo(".h-temple", { clipPath: "inset(100% 0% 0% 0%)", y: 80 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 2, ease: "expo.out" }, 0.15)
@@ -107,7 +107,6 @@ export default function Hero({ entered, onScrollCue }: { entered: boolean; onScr
   useEffect(() => {
     if (entered) {
       intro.current?.play();
-      ScrollTrigger.refresh();
     }
   }, [entered]);
 

@@ -55,7 +55,8 @@ function ExperienceInner({ wedding }: { wedding: WeddingConfig }) {
     } else {
       root.classList.remove("no-scroll");
       lenisRef.current?.start();
-      requestAnimationFrame(() => ScrollTrigger.refresh());
+      const id = window.setTimeout(() => ScrollTrigger.refresh(), 700);
+      return () => window.clearTimeout(id);
     }
   }, [entered]);
 

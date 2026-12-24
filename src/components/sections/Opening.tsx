@@ -21,15 +21,15 @@ export default function Opening({ onBegin, onDone }: { onBegin: () => void; onDo
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(".op-glow", { opacity: 0, scale: 0.6, duration: 1.6 })
-        .from(".op-gate", { y: 60, opacity: 0, scale: 0.94, duration: 1.4 }, 0.1)
-        .from(".op-garland", { yPercent: -100, duration: 1.2, stagger: 0.08, ease: "back.out(1.4)" }, 0.3)
-        .from(".op-seam", { scaleY: 0, duration: 1 }, 0.8)
-        .from(".op-garden", { y: 80, opacity: 0, duration: 1.4 }, 0.5)
-        .from(".op-line", { y: 24, opacity: 0, duration: 1, stagger: 0.14 }, 0.8)
-        .from(".op-name", { opacity: 0, scale: 0.88, duration: 1.2, stagger: 0.18, ease: "expo.out" }, 1.1)
-        .from(".op-cta", { y: 20, opacity: 0, duration: 0.9 }, 1.8);
+      const tl = gsap.timeline({ defaults: { ease: "power3.out", force3D: true } });
+      tl.from(".op-glow", { opacity: 0, scale: 0.72, duration: 1.4 })
+        .from(".op-gate", { y: 48, opacity: 0, scale: 0.96, duration: 1.2 }, 0.08)
+        .from(".op-garland", { yPercent: -100, duration: 1.0, stagger: 0.06, ease: "power3.out" }, 0.22)
+        .from(".op-seam", { scaleY: 0, duration: 0.85 }, 0.6)
+        .from(".op-garden", { y: 56, opacity: 0, duration: 1.1 }, 0.38)
+        .from(".op-line", { y: 18, opacity: 0, duration: 0.8, stagger: 0.1 }, 0.65)
+        .from(".op-name", { opacity: 0, y: 16, scale: 0.94, duration: 1.0, stagger: 0.12, ease: "expo.out" }, 0.85)
+        .from(".op-cta", { y: 16, opacity: 0, duration: 0.75 }, 1.25);
     },
     { scope: root },
   );
@@ -43,20 +43,34 @@ export default function Opening({ onBegin, onDone }: { onBegin: () => void; onDo
       onDone();
       return;
     }
+
+    // Kill any lingering intro tweens so there is zero fighting on click
+    gsap.killTweensOf(".op-glow, .op-gate, .op-garland, .op-seam, .op-garden, .op-line, .op-name, .op-cta");
+
     const tl = gsap.timeline({
+      defaults: { force3D: true },
       onComplete: () => setGone(true),
     });
-    tl.to(".op-content", { y: -30, opacity: 0, duration: 0.55, ease: "power2.in" })
-      .to(".op-seam", { opacity: 1, scaleX: 3, duration: 0.5, ease: "power2.in" }, 0.2)
-      .to(".op-door-l", { rotateY: -108, duration: 1.7, ease: "power3.inOut" }, 0.45)
-      .to(".op-door-r", { rotateY: 108, duration: 1.7, ease: "power3.inOut" }, 0.45)
-      .to(".op-inner-light", { opacity: 1, scale: 1.25, duration: 1.4, ease: "power2.out" }, 0.55)
-      .to(".op-stage", { scale: 2.8, duration: 1.9, ease: "power2.in" }, 1.15)
-      .to(".op-garland", { yPercent: -120, duration: 0.9, ease: "power2.in", stagger: 0.04 }, 1.1)
-      .to(".op-garden", { y: 200, opacity: 0, duration: 1, ease: "power2.in" }, 1.1)
-      .to(".op-flash", { opacity: 1, duration: 0.55, ease: "power1.in" }, 2.15)
-      .add(() => onDone(), 2.55)
-      .to(root.current, { opacity: 0, duration: 0.8, ease: "power2.out" }, 2.7);
+
+    // 1. Invitation card glides away cleanly
+    tl.to(".op-content", { y: -22, scale: 0.96, opacity: 0, duration: 0.42, ease: "power3.out" }, 0)
+      // 2. Golden seam breathes open
+      .to(".op-seam", { opacity: 1, scaleX: 2.6, duration: 0.38, ease: "power2.out" }, 0.08)
+      // 3. Heavy palace doors swing open in smooth 3D perspective (pure GPU transforms)
+      .to(".op-door-l", { rotateY: -102, transformPerspective: 1400, duration: 1.45, ease: "power3.inOut" }, 0.2)
+      .to(".op-door-r", { rotateY: 102, transformPerspective: 1400, duration: 1.45, ease: "power3.inOut" }, 0.2)
+      .to(".op-seam", { opacity: 0, duration: 0.35, ease: "power2.out" }, 0.55)
+      // 4. Warm sanctum glow blooms outward
+      .to(".op-inner-light", { opacity: 1, scale: 1.45, duration: 1.35, ease: "power2.out" }, 0.28)
+      // 5. Garlands and courtyard drift gracefully out of the frame
+      .to(".op-garland", { yPercent: -115, opacity: 0, duration: 0.8, ease: "power2.inOut", stagger: 0.03 }, 0.55)
+      .to(".op-garden", { y: 90, opacity: 0, duration: 0.85, ease: "power2.inOut" }, 0.55)
+      // 6. Gentle cinematic push through the doorway (lightweight 1.85x scale avoids raster stalls)
+      .to(".op-stage", { scale: 1.85, duration: 1.45, ease: "power2.inOut" }, 0.6)
+      // 7. Seamless warm veil crossfade into the hero scene
+      .to(".op-flash", { opacity: 1, duration: 0.52, ease: "sine.inOut" }, 1.48)
+      .add(() => onDone(), 1.82)
+      .to(root.current, { opacity: 0, duration: 0.65, ease: "power2.out" }, 1.92);
   };
 
   if (gone) return null;
@@ -78,14 +92,14 @@ export default function Opening({ onBegin, onDone }: { onBegin: () => void; onDo
         />
       </div>
 
-      <div className="op-stage absolute inset-0 flex items-end justify-center" style={{ transformOrigin: "50% 62%" }}>
+      <div className="op-stage absolute inset-0 flex items-end justify-center will-change-transform" style={{ transformOrigin: "50% 62%" }}>
         <div
-          className="op-gate relative"
+          className="op-gate relative will-change-transform"
           style={{ height: "min(94svh, 172vw)", aspectRatio: "500 / 700", flexShrink: 0 }}
         >
           {/* opening behind the doors: the light of the inner sanctum */}
           <div
-            className="op-inner-light absolute opacity-60"
+            className="op-inner-light absolute opacity-60 will-change-transform"
             style={{
               left: "14%",
               width: "72%",
@@ -95,17 +109,23 @@ export default function Opening({ onBegin, onDone }: { onBegin: () => void; onDo
               background: "radial-gradient(60% 55% at 50% 55%, #fffdf2 0%, #ffe7a6 40%, #f3b25a 80%, #d98a35 100%)",
             }}
           />
-          {/* doors */}
+          {/* doors — pure GPU 3D layers with no filter drop-shadow for 120fps */}
           <div className="absolute" style={{ left: "14%", width: "72%", top: "28%", bottom: 0, perspective: "1400px" }}>
-            <div className="op-door-l absolute top-0 left-0 h-full w-1/2" style={{ transformOrigin: "0% 50%" }}>
-              <DoorPanel className="h-full w-full drop-shadow-[0_10px_20px_rgba(60,15,25,.35)]" />
+            <div
+              className="op-door-l absolute top-0 left-0 h-full w-1/2 will-change-transform"
+              style={{ transformOrigin: "0% 50%", backfaceVisibility: "hidden" }}
+            >
+              <DoorPanel className="h-full w-full" />
             </div>
-            <div className="op-door-r absolute top-0 right-0 h-full w-1/2" style={{ transformOrigin: "100% 50%" }}>
+            <div
+              className="op-door-r absolute top-0 right-0 h-full w-1/2 will-change-transform"
+              style={{ transformOrigin: "100% 50%", backfaceVisibility: "hidden" }}
+            >
               <DoorPanel className="h-full w-full" style={{ transform: "scaleX(-1)" }} />
             </div>
             <div
-              className="op-seam pointer-events-none absolute top-[6%] bottom-0 left-1/2 w-[3px] -translate-x-1/2"
-              style={{ background: "linear-gradient(#fff7d6, #ffd27a 40%, #ffbf5a)", animation: "seam 2.4s ease-in-out infinite" }}
+              className="op-seam pointer-events-none absolute top-[6%] bottom-0 left-1/2 w-[3px] -translate-x-1/2 will-change-transform"
+              style={{ background: "linear-gradient(#fff7d6, #ffd27a 40%, #ffbf5a)" }}
             />
           </div>
           <Gateway className="pointer-events-none absolute inset-0 h-full w-full" />
@@ -146,8 +166,8 @@ export default function Opening({ onBegin, onDone }: { onBegin: () => void; onDo
 
       {/* words on the doors */}
       <div
-        className="op-content absolute inset-x-0 bottom-[6svh] z-10 mx-auto flex w-[min(92vw,580px)] flex-col items-center rounded-[12px] border border-[#e3c178]/45 px-6 py-7 text-center shadow-[0_24px_60px_-20px_rgba(30,5,12,0.85)] backdrop-blur-sm sm:bottom-[8svh] sm:px-10 sm:py-8"
-        style={{ background: "linear-gradient(180deg, rgba(64,14,26,0.88) 0%, rgba(44,9,18,0.92) 100%)" }}
+        className="op-content absolute inset-x-0 bottom-[6svh] z-10 mx-auto flex w-[min(92vw,580px)] flex-col items-center rounded-[12px] border border-[#e3c178]/50 px-6 py-7 text-center shadow-[0_24px_60px_-20px_rgba(30,5,12,0.85)] will-change-transform sm:bottom-[8svh] sm:px-10 sm:py-8"
+        style={{ background: "linear-gradient(180deg, rgba(64,14,26,0.95) 0%, rgba(44,9,18,0.97) 100%)" }}
       >
         <p className="op-line font-deva text-lg text-[#f0d596] sm:text-xl">{wedding.invocation}</p>
         <p className="op-line eyebrow mt-3 text-[0.65rem] tracking-[0.34em] text-[#e6c373]">You are cordially invited to</p>
@@ -164,7 +184,7 @@ export default function Opening({ onBegin, onDone }: { onBegin: () => void; onDo
         <p className="op-line mt-4 font-serif text-sm text-[#f3e3c8]/85 italic">Turn your sound on for the full experience</p>
       </div>
 
-      <div className="op-flash pointer-events-none absolute inset-0 opacity-0" style={{ background: "radial-gradient(circle, #fffdf3, #fff1cf 60%, #ffe2a6)" }} />
+      <div className="op-flash pointer-events-none absolute inset-0 opacity-0 will-change-[opacity]" style={{ background: "radial-gradient(circle, #fffdf3, #fff1cf 60%, #ffe2a6)" }} />
     </div>
   );
 }
