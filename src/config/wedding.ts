@@ -222,7 +222,7 @@ export const wedding: WeddingConfig = {
 
   music: {
     /** Add your own licensed track at /public/audio/wedding.mp3 (or change the path). Leave "" to hide the toggle. */
-    src: "/audio/wedding.mp3",
+    src: "/audio/aaj-sajeya-goldie-sohel-320-kbps_Aa2xAA6L.mp3",
     volume: 0.55,
   },
 
