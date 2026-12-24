@@ -123,14 +123,14 @@ export default function Invitation() {
             {first.epithet && (
               <span className="inv-line font-deva mb-0.5 text-[0.85rem] text-[#a87b37]">{first.epithet}</span>
             )}
-            <span className="inv-name font-royal text-maroon-gradient px-3 text-[clamp(1.9rem,4.6svh,2.75rem)] font-semibold tracking-[0.08em] uppercase">
+            <span className="inv-name font-serif text-maroon-gradient px-3 text-[clamp(2.2rem,5.4svh,3.2rem)] font-medium italic tracking-[0.02em]">
               {first.displayName ?? first.name}
             </span>
             <span className="inv-line font-serif my-1 text-[clamp(1.3rem,3svh,1.8rem)] text-[#b8873f] italic">and</span>
             {second.epithet && (
               <span className="inv-line font-deva mb-0.5 text-[0.85rem] text-[#a87b37]">{second.epithet}</span>
             )}
-            <span className="inv-name font-royal text-maroon-gradient px-3 text-[clamp(1.9rem,4.6svh,2.75rem)] font-semibold tracking-[0.08em] uppercase">
+            <span className="inv-name font-serif text-maroon-gradient px-3 text-[clamp(2.2rem,5.4svh,3.2rem)] font-medium italic tracking-[0.02em]">
               {second.displayName ?? second.name}
             </span>
           </h3>

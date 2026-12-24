@@ -239,11 +239,11 @@ export default function Hero({ entered, onScrollCue }: { entered: boolean; onScr
         </div>
       </Layer>
 
-      {/* Names — clean, sharp display with Cinzel placed in the open sky above the temple & trees */}
+      {/* Names — elegant Cormorant Garamond italic placed in the open sky above the temple & trees */}
       <div className="h-title hero-title pointer-events-none absolute inset-x-0 z-30 flex flex-col items-center px-4 text-center">
         <h2 className="hero-names flex flex-col items-center gap-2 leading-[1.05]">
           <span
-            className="h-name rounded-full border border-[#d6ae69]/70 bg-[#fff8ec]/95 px-6 py-2 font-royal font-semibold tracking-[0.14em] text-[#4d0f20] uppercase shadow-[0_10px_28px_-12px_rgba(77,15,32,0.3)]"
+            className="h-name rounded-full border border-[#d6ae69]/70 bg-[#fff8ec]/95 px-7 py-1.5 font-serif font-medium italic tracking-[0.02em] text-[#4d0f20] shadow-[0_10px_28px_-12px_rgba(77,15,32,0.3)]"
           >
             {firstPerson.name}
           </span>
@@ -253,7 +253,7 @@ export default function Hero({ entered, onScrollCue }: { entered: boolean; onScr
             &amp;
           </span>
           <span
-            className="h-name rounded-full border border-[#d6ae69]/70 bg-[#fff8ec]/95 px-6 py-2 font-royal font-semibold tracking-[0.14em] text-[#4d0f20] uppercase shadow-[0_10px_28px_-12px_rgba(77,15,32,0.3)]"
+            className="h-name rounded-full border border-[#d6ae69]/70 bg-[#fff8ec]/95 px-7 py-1.5 font-serif font-medium italic tracking-[0.02em] text-[#4d0f20] shadow-[0_10px_28px_-12px_rgba(77,15,32,0.3)]"
           >
             {secondPerson.name}
           </span>

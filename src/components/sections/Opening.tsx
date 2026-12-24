@@ -151,10 +151,10 @@ export default function Opening({ onBegin, onDone }: { onBegin: () => void; onDo
       >
         <p className="op-line font-deva text-lg text-[#f0d596] sm:text-xl">{wedding.invocation}</p>
         <p className="op-line eyebrow mt-3 text-[0.65rem] tracking-[0.34em] text-[#e6c373]">You are cordially invited to</p>
-        <h1 className="mt-4 flex flex-col items-center justify-center leading-[1.08]">
-          <span className="op-name font-royal text-[clamp(2.4rem,11vw,4.5rem)] font-semibold tracking-[0.14em] text-[#fffaf0] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">{firstPerson.name}</span>
-          <span className="op-name my-0.5 font-serif text-[clamp(1.3rem,5vw,2rem)] text-[#e6c373] italic">&amp;</span>
-          <span className="op-name font-royal text-[clamp(2.4rem,11vw,4.5rem)] font-semibold tracking-[0.14em] text-[#fffaf0] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">{secondPerson.name}</span>
+        <h1 className="mt-4 flex flex-col items-center justify-center leading-[1.06]">
+          <span className="op-name font-serif text-[clamp(2.6rem,11vw,4.8rem)] font-medium italic tracking-[0.02em] text-[#fffaf0] drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">{firstPerson.name}</span>
+          <span className="op-name my-0.5 font-serif text-[clamp(1.4rem,5vw,2.1rem)] text-[#e6c373] italic">&amp;</span>
+          <span className="op-name font-serif text-[clamp(2.6rem,11vw,4.8rem)] font-medium italic tracking-[0.02em] text-[#fffaf0] drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">{secondPerson.name}</span>
         </h1>
         <div className="op-cta mt-6 sm:mt-7">
           <MagneticButton onClick={enter} disabled={busy} ariaLabel="Enter the celebration">

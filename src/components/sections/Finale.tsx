@@ -74,9 +74,9 @@ export default function Finale() {
           </svg>
         </div>
 
-        <h2 className="fn-name mt-8 flex flex-wrap items-baseline justify-center gap-x-4 font-royal text-[clamp(2.2rem,7vw,4.5rem)] font-semibold tracking-[0.08em] leading-tight uppercase">
+        <h2 className="fn-name mt-8 flex flex-col items-center justify-center gap-y-1 font-serif text-[clamp(2.6rem,8vw,5rem)] font-medium italic leading-tight tracking-[0.02em]">
           <span className="text-maroon-gradient">{firstName}</span>
-          <span className="text-[#b8873f]">&amp;</span>
+          <span className="text-[0.65em] text-[#b8873f]">&amp;</span>
           <span className="text-maroon-gradient">{secondName}</span>
         </h2>
         <RevealText as="p" text={wedding.copy.finaleNote} className="mx-auto mt-6 max-w-xl font-serif text-[clamp(1.15rem,3vw,1.5rem)] text-[#4a2a22]" />
