@@ -64,31 +64,52 @@ export default function PetalCanvas({ density = 1 }: { density?: number }) {
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const area = (w * h) / (1440 * 900);
-      const pCount = Math.round(Math.min(34, Math.max(12, 30 * area)) * density);
-      const mCount = Math.round(Math.min(46, Math.max(16, 40 * area)) * density);
+      const pCount = Math.round(Math.min(24, Math.max(10, 22 * area)) * density);
+      const mCount = Math.round(Math.min(30, Math.max(12, 26 * area)) * density);
       while (petals.length < pCount) petals.push(spawnPetal(true));
       petals.length = pCount;
       while (motes.length < mCount) motes.push(spawnMote(true));
       motes.length = mCount;
     };
 
-    const drawPetal = (p: Petal, t: number) => {
-      const [hh, ss, ll] = palette[p.hue];
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.scale(1, 0.55 + Math.abs(Math.sin(t * 0.002 + p.phase)) * 0.45 * (p.flip > 0.5 ? 1 : -1));
-      const g = ctx.createLinearGradient(0, -p.s, 0, p.s);
-      g.addColorStop(0, `hsla(${hh},${ss}%,${Math.min(97, ll + 10)}%,0.95)`);
-      g.addColorStop(1, `hsla(${hh},${ss}%,${ll - 12}%,0.9)`);
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.moveTo(0, -p.s);
-      ctx.bezierCurveTo(p.s * 0.9, -p.s * 0.6, p.s * 0.8, p.s * 0.7, 0, p.s);
-      ctx.bezierCurveTo(-p.s * 0.8, p.s * 0.7, -p.s * 0.9, -p.s * 0.6, 0, -p.s);
-      ctx.fill();
-      ctx.restore();
-    };
+    /* Pre-render glowing mote sprite once instead of using expensive shadowBlur every frame */
+    const moteSize = 32;
+    const moteSprite = document.createElement("canvas");
+    moteSprite.width = moteSize;
+    moteSprite.height = moteSize;
+    const mctx = moteSprite.getContext("2d");
+    if (mctx) {
+      const grad = mctx.createRadialGradient(moteSize / 2, moteSize / 2, 0, moteSize / 2, moteSize / 2, moteSize / 2);
+      grad.addColorStop(0, "rgba(255, 232, 165, 1)");
+      grad.addColorStop(0.28, "rgba(255, 210, 120, 0.7)");
+      grad.addColorStop(1, "rgba(255, 200, 100, 0)");
+      mctx.fillStyle = grad;
+      mctx.fillRect(0, 0, moteSize, moteSize);
+    }
+
+    /* Pre-render one sprite per petal hue instead of creating gradients every frame */
+    const petalSize = 36;
+    const petalSprites = palette.map(([hh, ss, ll]) => {
+      const c = document.createElement("canvas");
+      c.width = petalSize;
+      c.height = petalSize;
+      const pctx = c.getContext("2d");
+      if (pctx) {
+        const half = petalSize / 2;
+        const s = half * 0.78;
+        pctx.translate(half, half);
+        const g = pctx.createLinearGradient(0, -s, 0, s);
+        g.addColorStop(0, `hsla(${hh},${ss}%,${Math.min(97, ll + 10)}%,0.95)`);
+        g.addColorStop(1, `hsla(${hh},${ss}%,${ll - 12}%,0.9)`);
+        pctx.fillStyle = g;
+        pctx.beginPath();
+        pctx.moveTo(0, -s);
+        pctx.bezierCurveTo(s * 0.9, -s * 0.6, s * 0.8, s * 0.7, 0, s);
+        pctx.bezierCurveTo(-s * 0.8, s * 0.7, -s * 0.9, -s * 0.6, 0, -s);
+        pctx.fill();
+      }
+      return c;
+    });
 
     const loop = (t: number) => {
       if (!running) return;
@@ -97,21 +118,24 @@ export default function PetalCanvas({ density = 1 }: { density?: number }) {
         m.y -= m.vy;
         m.tw += 0.03;
         if (m.y < -10) Object.assign(m, spawnMote(false));
-        const a = m.a * (0.55 + Math.sin(m.tw) * 0.45);
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(255, 214, 130, ${a})`;
-        ctx.shadowColor = "rgba(255, 200, 100, 0.9)";
-        ctx.shadowBlur = 8;
-        ctx.arc(m.x + Math.sin(m.tw * 0.6) * 6, m.y, m.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = m.a * (0.55 + Math.sin(m.tw) * 0.45);
+        const drawR = m.r * 5;
+        ctx.drawImage(moteSprite, m.x + Math.sin(m.tw * 0.6) * 6 - drawR, m.y - drawR, drawR * 2, drawR * 2);
       }
-      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
       for (const p of petals) {
         p.y += p.vy;
-        p.x += p.vx + Math.sin(t * 0.001 + p.phase) * 0.5;
+        p.x += p.vx + Math.sin(t * 0.001 + p.phase) * 0.45;
         p.rot += p.vr;
         if (p.y > h + 30 || p.x < -40 || p.x > w + 40) Object.assign(p, spawnPetal(false));
-        drawPetal(p, t);
+        const flipScale = 0.55 + Math.abs(Math.sin(t * 0.002 + p.phase)) * 0.45 * (p.flip > 0.5 ? 1 : -1);
+        const dim = p.s * 2.4;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.scale(1, flipScale);
+        ctx.drawImage(petalSprites[p.hue], -dim / 2, -dim / 2, dim, dim);
+        ctx.restore();
       }
       raf = requestAnimationFrame(loop);
     };

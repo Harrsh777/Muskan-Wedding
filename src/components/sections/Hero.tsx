@@ -71,19 +71,19 @@ export default function Hero({ entered, onScrollCue }: { entered: boolean; onScr
         gsap.to(el, {
           y: () => (1 - d) * window.innerHeight * 0.45,
           ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.45, invalidateOnRefresh: true },
         });
       });
       gsap.to(".h-title", {
         y: () => window.innerHeight * 0.35,
         opacity: 0,
         ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top top", end: "60% top", scrub: true },
+        scrollTrigger: { trigger: root.current, start: "top top", end: "60% top", scrub: 0.45 },
       });
       gsap.to(".h-temple-scale", {
         scale: 1.12,
         ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
+        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.45 },
       });
 
       /* Pointer depth on desktop */
@@ -239,21 +239,21 @@ export default function Hero({ entered, onScrollCue }: { entered: boolean; onScr
         </div>
       </Layer>
 
-      {/* Names — clean, sharp display with Cinzel and high-contrast backdrop */}
-      <div className="h-title hero-title pointer-events-none absolute inset-x-0 z-10 flex flex-col items-center px-4 text-center">
+      {/* Names — clean, sharp display with Cinzel placed in the open sky above the temple & trees */}
+      <div className="h-title hero-title pointer-events-none absolute inset-x-0 z-30 flex flex-col items-center px-4 text-center">
         <h2 className="hero-names flex flex-col items-center gap-2 leading-[1.05]">
           <span
-            className="h-name rounded-full border border-[#d6ae69]/65 bg-[#fff8ec]/88 px-6 py-2 font-royal font-semibold tracking-[0.14em] text-[#4d0f20] uppercase shadow-[0_10px_32px_-12px_rgba(77,15,32,0.35)] backdrop-blur-md"
+            className="h-name rounded-full border border-[#d6ae69]/70 bg-[#fff8ec]/95 px-6 py-2 font-royal font-semibold tracking-[0.14em] text-[#4d0f20] uppercase shadow-[0_10px_28px_-12px_rgba(77,15,32,0.3)]"
           >
             {firstPerson.name}
           </span>
           <span
-            className="h-amp flex h-10 w-10 items-center justify-center rounded-full border border-[#d6ae69]/55 bg-[#fff8ec]/85 font-serif text-[clamp(1.25rem,3.5vw,1.8rem)] font-medium text-[#8a5a18] italic shadow-[0_6px_18px_-8px_rgba(77,15,32,0.28)] backdrop-blur-md"
+            className="h-amp flex h-10 w-10 items-center justify-center rounded-full border border-[#d6ae69]/60 bg-[#fff8ec]/95 font-serif text-[clamp(1.25rem,3.5vw,1.8rem)] font-medium text-[#8a5a18] italic shadow-[0_6px_16px_-8px_rgba(77,15,32,0.25)]"
           >
             &amp;
           </span>
           <span
-            className="h-name rounded-full border border-[#d6ae69]/65 bg-[#fff8ec]/88 px-6 py-2 font-royal font-semibold tracking-[0.14em] text-[#4d0f20] uppercase shadow-[0_10px_32px_-12px_rgba(77,15,32,0.35)] backdrop-blur-md"
+            className="h-name rounded-full border border-[#d6ae69]/70 bg-[#fff8ec]/95 px-6 py-2 font-royal font-semibold tracking-[0.14em] text-[#4d0f20] uppercase shadow-[0_10px_28px_-12px_rgba(77,15,32,0.3)]"
           >
             {secondPerson.name}
           </span>

@@ -157,7 +157,11 @@ export default function Events() {
       <div className={`relative mx-auto mt-12 px-5 sm:px-8 ${isFour ? "max-w-[84rem]" : "max-w-6xl"}`}>
         <header className="text-center">
           <p className="eyebrow text-[#a87b37]">Join us for</p>
-          <RevealText as="h2" text="The Celebrations" className="mt-3 font-script text-[clamp(3.2rem,10vw,6rem)] leading-none text-[#812e42]" />
+          <RevealText
+            as="h2"
+            text="The Celebrations"
+            className="mt-3 font-royal text-[clamp(1.85rem,4.8vw,3.1rem)] font-semibold tracking-[0.08em] leading-tight text-[#812e42] uppercase"
+          />
           <OrnateDivider className="mx-auto mt-5 w-56" />
         </header>
         <div

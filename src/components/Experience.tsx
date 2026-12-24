@@ -17,7 +17,6 @@ import Events from "./sections/Events";
 import Countdown from "./sections/Countdown";
 import Venue from "./sections/Venue";
 import Rsvp from "./sections/Rsvp";
-import Family from "./sections/Family";
 import Finale from "./sections/Finale";
 
 function ExperienceInner({ wedding }: { wedding: WeddingConfig }) {
@@ -33,7 +32,7 @@ function ExperienceInner({ wedding }: { wedding: WeddingConfig }) {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
     if (prefersReducedMotion()) return;
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, touchMultiplier: 1.2 });
+    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, touchMultiplier: 1.1, syncTouch: false });
     lenisRef.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
@@ -120,7 +119,7 @@ function ExperienceInner({ wedding }: { wedding: WeddingConfig }) {
         gsap.fromTo(
           el,
           { y: () => -speed * 120 },
-          { y: () => speed * 120, ease: "none", scrollTrigger: { trigger, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } },
+          { y: () => speed * 120, ease: "none", scrollTrigger: { trigger, start: "top bottom", end: "bottom top", scrub: 0.5, invalidateOnRefresh: true } },
         );
       });
     },
@@ -140,7 +139,6 @@ function ExperienceInner({ wedding }: { wedding: WeddingConfig }) {
           <Events />
           <Countdown />
           <Venue />
-          {wedding.family && <Family />}
           {wedding.rsvp.enabled && <Rsvp />}
           <Finale />
         </main>

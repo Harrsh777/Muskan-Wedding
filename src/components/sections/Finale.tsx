@@ -21,7 +21,7 @@ export default function Finale() {
       const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 60%", once: true } });
       tl.from(".fn-temple", { y: 120, opacity: 0, duration: 1.8, ease: "power3.out" }, 0)
         .from(".fn-diya", { y: 30, opacity: 0, scale: 0.5, duration: 0.7, stagger: 0.07, ease: "back.out(2)" }, 0.4)
-        .from(".fn-name", { opacity: 0, scale: 0.85, filter: "blur(12px)", duration: 1.4, ease: "expo.out" }, 0.8);
+        .from(".fn-name", { opacity: 0, scale: 0.9, duration: 1.3, ease: "expo.out" }, 0.8);
       if (heart) {
         const len = heart.getTotalLength();
         gsap.set(heart, { strokeDasharray: len, strokeDashoffset: len, fillOpacity: 0 });
@@ -74,7 +74,7 @@ export default function Finale() {
           </svg>
         </div>
 
-        <h2 className="fn-name mt-8 flex flex-wrap items-baseline justify-center gap-x-3 font-script text-[clamp(3.4rem,12vw,7rem)] leading-none">
+        <h2 className="fn-name mt-8 flex flex-wrap items-baseline justify-center gap-x-4 font-royal text-[clamp(2.2rem,7vw,4.5rem)] font-semibold tracking-[0.08em] leading-tight uppercase">
           <span className="text-maroon-gradient">{firstName}</span>
           <span className="text-[#b8873f]">&amp;</span>
           <span className="text-maroon-gradient">{secondName}</span>
@@ -98,7 +98,7 @@ export default function Finale() {
       </div>
 
       <footer className="relative border-t border-[#d6ae69]/50 bg-[#812e42] px-6 py-8 text-center text-[#f3dfae]">
-        <p className="font-script text-3xl">{wedding.copy.footer}</p>
+        <p className="font-royal text-lg tracking-[0.12em] uppercase">{wedding.copy.footer}</p>
         <p className="mt-2 font-sans text-[0.68rem] tracking-[0.3em] uppercase opacity-80">
           {firstName} &amp; {secondName} · {wedding.weddingDateTime.slice(0, 4)}
         </p>

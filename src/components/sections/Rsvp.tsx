@@ -158,7 +158,7 @@ export default function Rsvp() {
                 className="relative grid h-28 w-28 place-items-center rounded-full"
                 style={{ background: "radial-gradient(circle at 35% 30%, #b44a63, #812e42 55%, #4d1222)", boxShadow: "0 10px 30px -8px rgba(90,26,43,.6), inset 0 0 0 6px rgba(255,255,255,.08)" }}
               >
-                <span className="font-script text-4xl text-[#f3d48e]">
+                <span className="font-royal text-2xl font-semibold tracking-[0.08em] text-[#f3d48e] uppercase">
                   {wedding.bride.name[0]}&amp;{wedding.groom.name[0]}
                 </span>
                 {Array.from({ length: 10 }).map((_, i) => (
@@ -171,7 +171,7 @@ export default function Rsvp() {
                   />
                 ))}
               </motion.div>
-              <motion.h3 initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5 }} className="mt-8 font-script text-[clamp(2.6rem,8vw,3.6rem)] leading-none text-[#812e42]">
+              <motion.h3 initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5 }} className="mt-8 font-royal text-[clamp(1.8rem,4.8vw,2.6rem)] font-semibold tracking-[0.08em] leading-tight text-[#812e42] uppercase">
                 {status === "accepted" ? "Thank you!" : "You'll be missed"}
               </motion.h3>
               <motion.p initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.7 }} className="mt-4 max-w-md font-serif text-xl text-[#4a2a22]">

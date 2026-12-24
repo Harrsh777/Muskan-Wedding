@@ -26,7 +26,7 @@ export default function Invitation() {
           .from(".inv-card", { y: 120, scale: 0.86, opacity: 0, rotateX: 18, duration: 1.1, ease: "power3.out" }, 0.1)
           .from(".inv-ganesha", { scale: 0.3, opacity: 0, rotate: -20, duration: 0.8, ease: "back.out(1.8)" }, 0.6)
           .from(".inv-halo", { scale: 0, opacity: 0, duration: 1 }, 0.6)
-          .from(".inv-line", { y: 18, opacity: 0, filter: "blur(8px)", duration: 0.7, stagger: 0.22 }, 0.9)
+          .from(".inv-line", { y: 18, opacity: 0, duration: 0.7, stagger: 0.22 }, 0.9)
           .fromTo(".inv-name", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, stagger: 0.9, ease: "power2.inOut" }, 1.6);
       };
 

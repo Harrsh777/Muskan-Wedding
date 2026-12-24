@@ -11,7 +11,6 @@ const items = [
   { id: "events", label: "Celebrations" },
   { id: "countdown", label: "Countdown" },
   { id: "venue", label: "Venue" },
-  { id: "family", label: "Family" },
   { id: "rsvp", label: "RSVP" },
 ];
 

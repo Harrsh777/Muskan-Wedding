@@ -128,7 +128,7 @@ export default function LoveStory() {
                   }`}
                 >
                   <p className="eyebrow text-[#a87b37]">{ch.chapter}</p>
-                  <h3 className="mt-2 font-script text-[clamp(2.6rem,7vw,4rem)] leading-none text-[#812e42]">{ch.title}</h3>
+                  <h3 className="mt-2 font-royal text-[clamp(1.6rem,4vw,2.4rem)] font-semibold tracking-[0.06em] leading-tight text-[#812e42] uppercase">{ch.title}</h3>
                   <p className="mt-3 font-display text-sm tracking-wide text-[#a87b37] italic">{ch.date}</p>
                   <p className={`mt-4 max-w-md font-serif text-[1.2rem] leading-relaxed text-[#4a2a22] ${left ? "" : "md:ml-auto"}`}>{ch.text}</p>
                 </div>
@@ -161,7 +161,7 @@ export default function LoveStory() {
                 <img src={story[open].image} alt={story[open].alt} className="aspect-[4/5] w-full object-cover" />
               </motion.div>
               <motion.figcaption initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="mt-4 text-center text-[#fff1c9]">
-                <span className="font-script text-4xl">{story[open].title}</span>
+                <span className="font-royal text-2xl font-semibold tracking-[0.06em] uppercase">{story[open].title}</span>
                 <span className="mt-1 block font-serif text-lg italic opacity-80">{story[open].date}</span>
               </motion.figcaption>
               <button

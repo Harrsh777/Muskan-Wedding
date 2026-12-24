@@ -103,7 +103,7 @@ export default function Countdown() {
             <motion.p
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="mt-12 font-script text-[clamp(3rem,10vw,5.5rem)] text-[#812e42]"
+              className="mt-12 font-royal text-[clamp(2rem,6vw,3.6rem)] font-semibold tracking-[0.08em] text-[#812e42] uppercase"
             >
               Today is the day!
             </motion.p>

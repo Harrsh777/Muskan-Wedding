@@ -27,8 +27,8 @@ export default function Opening({ onBegin, onDone }: { onBegin: () => void; onDo
         .from(".op-garland", { yPercent: -100, duration: 1.2, stagger: 0.08, ease: "back.out(1.4)" }, 0.3)
         .from(".op-seam", { scaleY: 0, duration: 1 }, 0.8)
         .from(".op-garden", { y: 80, opacity: 0, duration: 1.4 }, 0.5)
-        .from(".op-line", { y: 24, opacity: 0, filter: "blur(8px)", duration: 1, stagger: 0.14 }, 0.8)
-        .from(".op-name", { opacity: 0, scale: 0.85, filter: "blur(10px)", duration: 1.3, stagger: 0.2, ease: "expo.out" }, 1.1)
+        .from(".op-line", { y: 24, opacity: 0, duration: 1, stagger: 0.14 }, 0.8)
+        .from(".op-name", { opacity: 0, scale: 0.88, duration: 1.2, stagger: 0.18, ease: "expo.out" }, 1.1)
         .from(".op-cta", { y: 20, opacity: 0, duration: 0.9 }, 1.8);
     },
     { scope: root },
@@ -46,7 +46,7 @@ export default function Opening({ onBegin, onDone }: { onBegin: () => void; onDo
     const tl = gsap.timeline({
       onComplete: () => setGone(true),
     });
-    tl.to(".op-content", { y: -30, opacity: 0, filter: "blur(6px)", duration: 0.6, ease: "power2.in" })
+    tl.to(".op-content", { y: -30, opacity: 0, duration: 0.55, ease: "power2.in" })
       .to(".op-seam", { opacity: 1, scaleX: 3, duration: 0.5, ease: "power2.in" }, 0.2)
       .to(".op-door-l", { rotateY: -108, duration: 1.7, ease: "power3.inOut" }, 0.45)
       .to(".op-door-r", { rotateY: 108, duration: 1.7, ease: "power3.inOut" }, 0.45)

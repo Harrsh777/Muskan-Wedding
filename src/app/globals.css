@@ -14,7 +14,7 @@
   --color-ink: #4a2a22;
 
   --font-royal: var(--font-cinzel), "Cinzel", Georgia, serif;
-  --font-script: var(--font-great-vibes), "Great Vibes", cursive;
+  --font-script: var(--font-cinzel), "Cinzel", Georgia, serif;
   --font-serif: var(--font-cormorant), "Cormorant Garamond", serif;
   --font-display: var(--font-playfair), "Playfair Display", serif;
   --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
@@ -195,6 +195,7 @@ svg .swing, svg .swing-soft { transform-box: fill-box; }
   -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 55%);
   mask-image: radial-gradient(circle, #000 0%, transparent 55%);
   animation: rays 90s linear infinite;
+  will-change: transform;
   pointer-events: none;
 }
 
@@ -283,8 +284,7 @@ svg .swing, svg .swing-soft { transform-box: fill-box; }
   background-color: #fffaf0;
   background-image:
     radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.9), transparent 60%),
-    radial-gradient(ellipse at 50% 100%, rgba(235, 196, 196, 0.25), transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .25 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    radial-gradient(ellipse at 50% 100%, rgba(235, 196, 196, 0.25), transparent 60%);
 }
 
 .jharokha {
@@ -308,13 +308,14 @@ svg .swing, svg .swing-soft { transform-box: fill-box; }
 .field:focus { border-color: var(--maroon); }
 
 /* ───────────── Hero title layout ───────────── */
-.hero-title { top: 14svh; }
-.hero-names .h-name { font-size: clamp(2.3rem, 9.5vw, 4.4rem); }
+.hero-layer { will-change: transform; }
+.hero-title { top: 15svh; will-change: transform, opacity; }
+.hero-names .h-name { font-size: clamp(2rem, 8.2vw, 3.6rem); }
 @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
-  .hero-title { top: 38svh; }
-  .hero-names { flex-direction: row; justify-content: space-between; align-items: center; width: 100%; padding: 0 5vw; }
-  .hero-names .h-name { font-size: clamp(2.6rem, 4.8vw, 5.2rem); }
-  .hero-names .h-amp { display: none; }
+  .hero-title { top: 16svh; }
+  .hero-names { flex-direction: row; justify-content: center; align-items: center; gap: 1.5rem; width: 100%; padding: 0 5vw; }
+  .hero-names .h-name { font-size: clamp(2.1rem, 3.8vw, 3.8rem); }
+  .hero-names .h-amp { display: flex; }
 }
 
 /* Hide scrollbar chrome in the opening */
