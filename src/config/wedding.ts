@@ -169,7 +169,7 @@ export const wedding: WeddingConfig = {
       title: "The Beginning",
       date: "Where it all started",
       text: "Two families, two cities, and a quiet hope that the right person was somewhere out there, waiting.",
-      image: "/images/story-1.svg",
+      image: "/images/muski.jpeg",
       alt: "Muskan and Mohak — the beginning",
     },
     {
@@ -177,7 +177,7 @@ export const wedding: WeddingConfig = {
       title: "The First Meeting",
       date: "The day we met",
       text: "A nervous hello, a shy smile, and a conversation that refused to end. Somewhere in between, we just knew.",
-      image: "/images/story-2.svg",
+      image: "/images/PHOTO-2026-12-27-17-37-21.jpg",
       alt: "Muskan and Mohak — first meeting",
     },
     {
@@ -185,7 +185,7 @@ export const wedding: WeddingConfig = {
       title: "Beautiful Memories",
       date: "Moments we treasure",
       text: "Late-night calls, long drives, little surprises and a hundred inside jokes — every memory became a promise.",
-      image: "/images/story-3.svg",
+      image: "/images/PHOTO-2026-12-27-17-37-21 (2).jpg",
       alt: "Muskan and Mohak — memories",
     },
     {
@@ -193,7 +193,7 @@ export const wedding: WeddingConfig = {
       title: "Forever, Decided",
       date: "The Roka",
       text: "With our families beside us and blessings all around, we chose each other — today, tomorrow and always.",
-      image: "/images/story-4.svg",
+      image: "/images/PHOTO-2026-12-27-17-37-21.jpg",
       alt: "Muskan and Mohak — the decision",
     },
     {
@@ -305,8 +305,8 @@ export const brideWedding: WeddingConfig = {
       tagline: "Seeking the sacred blessings of mothers and elders.",
       date: "Thursday, 28 January 2027",
       time: "4:00 PM",
-      venue: "Shyam Nagar, Kanpur",
-      address: "Kanpur, Uttar Pradesh",
+      venue: "Samriddhi Lawn",
+      address: "150, E-Block, Shyam Nagar, Kanpur (Near Oxford School)",
       note: "Manglik Karyakram",
     },
     {
