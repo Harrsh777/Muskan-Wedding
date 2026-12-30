@@ -26,8 +26,7 @@ function Frame({ ch, index, onOpen }: { ch: StoryChapter; index: number; onOpen:
           alt={ch.alt}
           width={800}
           height={1000}
-          loading="lazy"
-          decoding="async"
+          loading="eager"
           className="story-img h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.06]"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#5a1a2b]/30 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />

@@ -177,7 +177,7 @@ export const wedding: WeddingConfig = {
       title: "The First Meeting",
       date: "The day we met",
       text: "A nervous hello, a shy smile, and a conversation that refused to end. Somewhere in between, we just knew.",
-      image: "/images/PHOTO-2026-12-27-17-37-21.jpg",
+      image: "/images/3.jpg",
       alt: "Muskan and Mohak — first meeting",
     },
     {
@@ -185,23 +185,15 @@ export const wedding: WeddingConfig = {
       title: "Beautiful Memories",
       date: "Moments we treasure",
       text: "Late-night calls, long drives, little surprises and a hundred inside jokes — every memory became a promise.",
-      image: "/images/PHOTO-2026-12-27-17-37-21 (2).jpg",
+      image: "/images/1.jpg",
       alt: "Muskan and Mohak — memories",
     },
     {
       chapter: "Chapter IV",
-      title: "Forever, Decided",
-      date: "The Roka",
-      text: "With our families beside us and blessings all around, we chose each other — today, tomorrow and always.",
-      image: "/images/PHOTO-2026-12-27-17-37-21.jpg",
-      alt: "Muskan and Mohak — the decision",
-    },
-    {
-      chapter: "Chapter V",
       title: "The Wedding",
       date: "29 · 01 · 2027",
       text: "And now, around the sacred fire, seven steps and seven vows — the beginning of our forever.",
-      image: "/images/story-5.svg",
+      image: "/images/2.jpg",
       alt: "Muskan and Mohak — the wedding",
     },
   ],
@@ -342,7 +334,7 @@ export const brideWedding: WeddingConfig = {
   ],
 
   story: wedding.story.map((ch) =>
-    ch.chapter === "Chapter V" ? { ...ch, date: "29 · 01 · 2027" } : ch,
+    ch.chapter === "Chapter IV" ? { ...ch, date: "29 · 01 · 2027" } : ch,
   ),
 
   venue: {
